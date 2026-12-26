@@ -88,7 +88,7 @@ Add to your Cursor MCP config (via **Cursor → Settings → MCP**):
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-gmail",
+        "/path/to/mcp-servers/mcp-gmail",
         "mcp",
         "run",
         "src/mcp_gmail/server.py"
@@ -109,7 +109,7 @@ Or using the installed entry point:
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-gmail",
+        "/path/to/mcp-servers/mcp-gmail",
         "mcp-gmail"
       ]
     }
@@ -131,7 +131,7 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json` (Windows) or `~/Library/Appli
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-gmail",
+        "/path/to/mcp-servers/mcp-gmail",
         "mcp",
         "run",
         "src/mcp_gmail/server.py"
