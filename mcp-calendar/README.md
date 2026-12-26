@@ -146,7 +146,7 @@ Add to your Cursor MCP config (via **Cursor → Settings → MCP**):
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-calendar",
+        "/path/to/mcp-servers/mcp-calendar",
         "mcp-calendar"
       ]
     }
@@ -164,7 +164,7 @@ Or using `mcp run` directly:
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-calendar",
+        "/path/to/mcp-servers/mcp-calendar",
         "mcp",
         "run",
         "src/mcp_calendar/server.py"
@@ -189,7 +189,7 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json` (Windows) or `~/Library/Appli
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-calendar",
+        "/path/to/mcp-servers/mcp-calendar",
         "mcp-calendar"
       ]
     }

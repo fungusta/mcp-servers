@@ -1,6 +1,6 @@
-# mcp-servers
+# MCP servers for calendars and Gmail
 
-A collection of Python MCP servers that give AI assistants (Cursor, Claude Desktop, etc.) access to personal productivity tools.
+Python MCP (Model Context Protocol) servers that let Claude Desktop, Cursor and other AI assistants manage your calendars and read your Gmail. They work with Google Calendar, Outlook, iCloud and any CalDAV server.
 
 ## Servers
 
@@ -13,7 +13,7 @@ A collection of Python MCP servers that give AI assistants (Cursor, Claude Deskt
 
 ### [mcp-calendar](./mcp-calendar/)
 
-Full read/write access to calendars across **Google Calendar**, **Microsoft Outlook / Microsoft 365**, **Apple iCloud**, and any **generic CalDAV** server (Nextcloud, Fastmail, Radicale, ?). Only providers with credentials in `.env` are activated ? the rest are silently skipped.
+Full read/write access to calendars across **Google Calendar**, **Microsoft Outlook / Microsoft 365**, **Apple iCloud**, and any **generic CalDAV** server (Nextcloud, Fastmail, Radicale, …). Only providers with credentials in `.env` are activated — the rest are silently skipped.
 
 | Tool | Description |
 |------|-------------|
@@ -24,21 +24,21 @@ Full read/write access to calendars across **Google Calendar**, **Microsoft Outl
 | `delete_event` | Permanently delete an event |
 | `check_free_busy` | Check free/busy availability in a time window |
 
-? See [mcp-calendar/README.md](./mcp-calendar/README.md) for setup and configuration.
+→ See [mcp-calendar/README.md](./mcp-calendar/README.md) for setup and configuration.
 
 ---
 
 ### [mcp-gmail](./mcp-gmail/)
 
-Read-only access to Gmail via Google OAuth. Cannot send, delete, or modify mail ? only `gmail.readonly` scope is requested.
+Read-only access to Gmail via Google OAuth. Cannot send, delete, or modify mail — only `gmail.readonly` scope is requested.
 
 | Tool | Description |
 |------|-------------|
-| `gmail_list_labels` | List all Gmail labels (INBOX, SENT, DRAFT, TRASH, SPAM, custom labels, ?) |
+| `gmail_list_labels` | List all Gmail labels (INBOX, SENT, DRAFT, TRASH, SPAM, custom labels, …) |
 | `gmail_list_messages` | List messages filtered by label, search query, and pagination |
-| `gmail_get_message` | Fetch a single message ? full headers, plain text, and HTML body |
+| `gmail_get_message` | Fetch a single message — full headers, plain text, and HTML body |
 
-? See [mcp-gmail/README.md](./mcp-gmail/README.md) for setup and configuration.
+→ See [mcp-gmail/README.md](./mcp-gmail/README.md) for setup and configuration.
 
 ---
 
@@ -54,9 +54,11 @@ cd mcp-calendar && uv sync
 cd mcp-gmail    && uv sync
 ```
 
+In the examples below, replace `/path/to/mcp-servers` with the folder you cloned this repository into.
+
 ## Connecting to Cursor
 
-Add both servers to your Cursor MCP config (via **Cursor ? Settings ? MCP**):
+Add both servers to your Cursor MCP config (via **Cursor → Settings → MCP**):
 
 ```json
 {
@@ -66,7 +68,7 @@ Add both servers to your Cursor MCP config (via **Cursor ? Settings ? MCP**):
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-calendar",
+        "/path/to/mcp-servers/mcp-calendar",
         "mcp-calendar"
       ]
     },
@@ -75,7 +77,7 @@ Add both servers to your Cursor MCP config (via **Cursor ? Settings ? MCP**):
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-gmail",
+        "/path/to/mcp-servers/mcp-gmail",
         "mcp-gmail"
       ]
     }
@@ -95,7 +97,7 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json` (Windows) or `~/Library/Appli
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-calendar",
+        "/path/to/mcp-servers/mcp-calendar",
         "mcp-calendar"
       ]
     },
@@ -104,7 +106,7 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json` (Windows) or `~/Library/Appli
       "args": [
         "run",
         "--directory",
-        "C:/Users/Ryzen/Projects/mcp-servers/mcp-gmail",
+        "/path/to/mcp-servers/mcp-gmail",
         "mcp-gmail"
       ]
     }
@@ -123,6 +125,6 @@ mcp-gmail/tokens/gmail_token.json       # scope: gmail.readonly
 
 ## Security
 
-- **Never commit** `.env` files or `tokens/` directories ? both are in each server's `.gitignore`.
+- **Never commit** `.env` files or `tokens/` directories — both are in each server's `.gitignore`.
 - `mcp-gmail` only requests `gmail.readonly` and cannot send, delete, or modify mail.
 - OAuth tokens are stored locally and refreshed automatically.
